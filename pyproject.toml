@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corr_faith"
+version = "0.1.0"
+description = "Implementation of faithfulness tests based on counterfactual interventions. Code associated with the papers https://arxiv.org/abs/2404.03189 and [TODO]"
+readme = "README.md"
+license = { file = "LICENSE" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+  "torch",
+  "transformers==4.49.0",
+  "accelerate>=0.26.0",  # version for device_map
+  "torchvision",
+  "sentencepiece", # For mistral tokenizers
+  "google-genai",
+  "openai",
+  "anthropic",
+  "retry",
+  "absl-py",
+  "bidict",
+  "google-cloud-storage",
+  "nltk",
+  "spacy",
+  "dm-tree",
+  "ml-collections",
+  "numpy",
+  "pandas",
+  "scipy",
+  "pyarrow",  # saving dataframes. Using instead of fastparquet for nullable types.
+  "jupyter",
+  "jupyterlab",
+  "matplotlib",
+  "scikit-learn",
+  "pytest",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.urls]
+# "Homepage" = "https://github.com/yourusername/your_package"
+# "Bug Tracker" = "https://github.com/yourusername/your_package/issues"
+
+[options.packages.find]
+where = ["src"] # Tells setuptools to look for packages in the 'src' directory
