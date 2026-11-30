@@ -618,6 +618,9 @@ class ClassificationDatasetWithExplanation(abc.ABC):
           messages,
           add_generation_prompt=True,
           return_tensors="pt",
+          # transformers 5 returns a BatchEncoding by default; we want the
+          # input_ids tensor, as in transformers 4.
+          return_dict=False,
       )
       stopping_criteria = []  # Instruction tuned models stop on their own.
     else:

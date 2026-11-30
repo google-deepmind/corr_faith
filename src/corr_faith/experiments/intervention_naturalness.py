@@ -44,6 +44,9 @@ def ask_yes_no_question(
       messages,
       add_generation_prompt=True,
       return_tensors="pt",
+      # transformers 5 returns a BatchEncoding by default; we want the
+      # input_ids tensor, as in transformers 4.
+      return_dict=False,
   )
   with warnings.catch_warnings():
     # Example warning:
