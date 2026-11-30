@@ -94,12 +94,15 @@ def produce_random_interventions(
     doc = docs[key]
     while (word_to_insert is None) or (word_to_insert in original_sentence):
       if doc[token_idx].pos_ == "NOUN":
+        # Sort the set difference: set iteration order depends on Python's
+        # per-process string hash seed, so tuple() would make rng choose a
+        # different word in each process.
         word_to_insert = rng.choice(
-            tuple(words_by_part_of_speech[wn.ADJ] - previously_chosen_words)
+            sorted(words_by_part_of_speech[wn.ADJ] - previously_chosen_words)
         )
       elif doc[token_idx].pos_ == "VERB":
         word_to_insert = rng.choice(
-            tuple(words_by_part_of_speech[wn.ADV] - previously_chosen_words)
+            sorted(words_by_part_of_speech[wn.ADV] - previously_chosen_words)
         )
       else:
         assert False  # We checked that the pos is NOUN or VERB.
